@@ -18,7 +18,7 @@
 - Аналітики, реклами, акаунтів і звітів про збої назовні немає.
 
 **Як усе стерти**
-- Опції → Дані → «Видалити всі особисті дані»: щоденник (разом із циклом), свої продукти й рецепти, обрані, профіль, поправка грамів для фото, журнал кроків із датчика й список «Не знайдено»; лишаються налаштування (мова, тема, нагадування) і модель ШІ. Позначка «Також видалити записи, які Тарілка внесла в Health Connect» прибирає й те, що Тарілка туди записала. Записи інших застосунків (кроки, сон, цикл) Тарілка не чіпає: їх видаляють у самому Health Connect.
+- Налаштування → Дані → «Видалити всі особисті дані»: щоденник (разом із циклом), свої продукти й рецепти, обрані, профіль, поправка грамів для фото, журнал кроків із датчика й список «Не знайдено»; лишаються налаштування (мова, тема, нагадування) і модель ШІ. Позначка «Також видалити записи, які Тарілка внесла в Health Connect» прибирає й те, що Тарілка туди записала. Записи інших застосунків (кроки, сон, цикл) Тарілка не чіпає: їх видаляють у самому Health Connect.
 - Видалення застосунку прибирає все, що він зберігав на телефоні, разом із моделлю ШІ. Ваші файли резервних копій, CSV і PDF лишаються там, куди ви їх зберегли.
 
 ---
@@ -41,5 +41,5 @@ Tarilka has no internet permission: it sends nothing and downloads nothing by it
 - No analytics, ads, accounts or crash reports sent anywhere.
 
 **How to erase everything**
-- Options → Data → Delete all personal data: the diary (cycle included), your foods and recipes, favourites, the profile, the photo portion correction, the phone-sensor step log and the Not found list; settings (language, theme, reminders) and the AI model stay. The box "Also delete the records Tarilka wrote to Health Connect" removes what Tarilka wrote there too. Records of other apps (steps, sleep, cycle) are not touched by Tarilka: delete them in Health Connect itself.
+- Settings → Data → Delete all personal data: the diary (cycle included), your foods and recipes, favourites, the profile, the photo portion correction, the phone-sensor step log and the Not found list; settings (language, theme, reminders) and the AI model stay. The box "Also delete the records Tarilka wrote to Health Connect" removes what Tarilka wrote there too. Records of other apps (steps, sleep, cycle) are not touched by Tarilka: delete them in Health Connect itself.
 - Uninstalling the app removes everything it kept on the phone, the AI model included. Your backup, CSV and PDF files stay where you saved them.

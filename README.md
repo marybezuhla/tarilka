@@ -2,7 +2,7 @@
 
 Приватний офлайн-трекер харчування для Android. Українська та англійська. Безкоштовно, без реклами й акаунтів. Потрібен Android 12 або новіший; для ШІ — телефон від 6 ГБ оперативної памʼяті.
 
-> Відгуки й помилки: Опції → Про застосунок → «Написати відгук» або [Issues](../../issues).
+> Відгуки й помилки: Налаштування → Про застосунок → «Написати відгук» або [Issues](../../issues).
 
 ## Особливості
 
@@ -21,7 +21,7 @@
 
 - 📲 **Напряму:** завантажте файл `.apk` звідси: [github.com/marybezuhla/tarilka/releases/latest](https://github.com/marybezuhla/tarilka/releases/latest).
 - 🔄 **З оновленнями:** скористайтеся безкоштовним застосунком Obtainium. Його можна встановити з F-Droid: [f-droid.org/packages/dev.imranr.obtainium.fdroid](https://f-droid.org/packages/dev.imranr.obtainium.fdroid) (F-Droid — це безкоштовний каталог застосунків для Android, щось на зразок Google Play. Усі застосунки там мають відкритий код, без реклами й стеження, а перед публікацією їх перевіряють і збирають самі укладачі каталогу). В Obtainium натисніть «Додати застосунок» і вставте посилання `github.com/marybezuhla/tarilka`.
-- 🤖 **ШІ (необовʼязково):** Опції → «ШІ на телефоні» → «Завантажити модель» (≈2,6 ГБ) → «Обрати файл моделі». Файл перевіряється за контрольною сумою.
+- 🤖 **ШІ (необовʼязково):** Налаштування → «ШІ на телефоні» → «Завантажити модель» (≈2,6 ГБ) → «Обрати файл моделі». Файл перевіряється за контрольною сумою.
 
 ## Прозорість
 
@@ -40,7 +40,7 @@ Kotlin · Jetpack Compose · Room · [LiteRT-LM](https://github.com/google-ai-ed
 
 A private, offline food tracker for Android. Ukrainian and English. Free, no ads, no accounts. Requires Android 12 or newer; the AI needs a phone with 6 GB of RAM or more.
 
-> Feedback and bugs: Options → About → Send feedback, or [Issues](../../issues).
+> Feedback and bugs: Settings → About → Send feedback, or [Issues](../../issues).
 
 ## Features
 
@@ -59,7 +59,7 @@ A private, offline food tracker for Android. Ukrainian and English. Free, no ads
 
 - 📲 **Directly:** download the `.apk` file from [github.com/marybezuhla/tarilka/releases/latest](https://github.com/marybezuhla/tarilka/releases/latest).
 - 🔄 **With updates:** use the free app Obtainium, available on F-Droid: [f-droid.org/packages/dev.imranr.obtainium.fdroid](https://f-droid.org/packages/dev.imranr.obtainium.fdroid) (F-Droid is a free catalogue of Android apps, a bit like Google Play: every app there is open source, without ads or tracking, and is checked and built by the catalogue's maintainers before publishing). In Obtainium tap "Add App" and paste `github.com/marybezuhla/tarilka`.
-- 🤖 **AI (optional):** Options → On-device AI → Download model (≈2.6 GB) → Choose a model file. The file is checked by its checksum.
+- 🤖 **AI (optional):** Settings → On-device AI → Download model (≈2.6 GB) → Choose a model file. The file is checked by its checksum.
 
 ## Transparency
 
