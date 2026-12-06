@@ -161,7 +161,7 @@
     <string name="unit_l">л</string>
     <string name="ml">мл</string>
     <string name="plus_ml">+%1$d мл</string>
-    <string name="water_target">Рідина: близько %1$s л на день: напої й супи.</string>
+    <string name="water_target">Рідина: близько %1$s л на день, разом із напоями й супами.</string>
     <string name="tip_water_low">Варто більше пити: поки що %1$d з %2$d мл.</string>
     <string name="tip_steps_good">Кроків сьогодні: %1$d. Чудова прогулянка!</string>
     <string name="tip_steps_low">Кроків сьогодні: лише %1$d. 20 хвилин ходьби — це ще близько 2 000.</string>
