@@ -1,0 +1,61 @@
+name: Probe (temporary)
+
+on:
+  push:
+    branches: [probe]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: The latest release of each app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/apks
+          for r in tarilka komora sprotyv hramota pysanka mandat osnova shyriai; do
+            gh release download -R "marybezuhla/$r" -p '*.apk' -D "/tmp/apks/$r" || echo "::warning::$r: no APK"
+          done
+          ls -lR /tmp/apks
+
+      - name: Start a small, slow phone (2 GB, 2 cores)
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          IMG="system-images;android-34;google_apis;x86_64"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          yes | "$SDK/sdkmanager" --licenses >/dev/null || true
+          "$SDK/sdkmanager" "emulator" "platform-tools" "$IMG" >/dev/null
+          echo no | "$SDK/avdmanager" create avd -n probe -k "$IMG" -d pixel_4
+          printf 'hw.ramSize=2048\nhw.cpu.ncore=2\nvm.heapSize=256\n' >> "$ANDROID_AVD_HOME/probe.avd/config.ini"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd probe -no-window -no-audio -no-boot-anim -no-snapshot -accel on -gpu swiftshader_indirect -memory 2048 -cores 2 > emulator.log 2>&1 &
+          timeout 300 adb wait-for-device || { tail -60 emulator.log; exit 1; }
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+          adb shell getprop ro.product.cpu.abilist
+
+      - name: Each app on it
+        shell: bash
+        run: bash .github/probe.sh
+
+      - name: Print the results (base64 between markers)
+        if: always()
+        shell: bash
+        run: |
+          sudo apt-get install -y -qq pngquant >/dev/null || true
+          for f in /tmp/out/*/*.png; do pngquant --force --quality 60-80 --output "$f" "$f" || true; done
+          tar czf /tmp/out.tgz -C /tmp out
+          echo "SHOTS-BEGIN"; base64 -w 100 /tmp/out.tgz; echo "SHOTS-END"
