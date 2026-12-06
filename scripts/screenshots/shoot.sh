@@ -13,6 +13,8 @@ TMP="$(mktemp -d)"
 adb install -r "$APK" >/dev/null
 # A tidy status bar: fixed clock, full battery, no notifications.
 adb shell settings put global sysui_demo_allowed 1
+# 24-hour time, so the clock reads 14:05 in English too
+adb shell settings put system time_12_24 24
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
 demo enter; demo clock -e hhmm 1405; demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4; demo network -e mobile show -e level 4; demo notifications -e visible false

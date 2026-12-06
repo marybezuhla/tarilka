@@ -46,7 +46,7 @@ adb shell am start -W -n "$PKG/.ui.MainActivity" >/dev/null; sleep 6
 check "first start"
 tap "Skip"; tap "I am 18 or older"
 check "first-start dialog"
-for t in Weight Foods Options Today; do tap "$t"; check "tab $t"; done
+for t in Weight Foods Settings Today; do tap "$t"; check "tab $t"; done
 adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/.ui.MainActivity" >/dev/null; sleep 6
 check "second start (the database opens again)"
 adb uninstall "$PKG" >/dev/null 2>&1 || true
