@@ -1,1 +1,0 @@
-Tarilka 1.5.0. Requires Android 12 or newer.
