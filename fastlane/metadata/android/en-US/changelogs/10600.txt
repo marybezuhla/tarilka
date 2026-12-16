@@ -1,0 +1,4 @@
+Tarilka 1.6.0.
+• «Settings» instead of «Options», as in other apps and in Android.
+• Lighter texts.
+Requires Android 12 or newer.
